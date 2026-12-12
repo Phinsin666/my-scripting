@@ -1,0 +1,29 @@
+{
+  "name": "我的图标工具",
+  "description": "搜索 App Store 或选择本地图片，支持裁切/缩放，一键保存到相册、导出 PNG 文件、拷贝、共享或上传到 GitHub。",
+  "version": "1.0.0",
+  "color": "rgba(28, 140, 255, 1)",
+  "icon": "arrow.down.app.dashed",
+  "iconImage": null,
+  "author": {
+    "name": "Phinsin666",
+    "homepage": "https://github.com/Phinsin666/my-scripting"
+  },
+  "contributors": [],
+  "runInApp": false,
+  "intentInputTypes": [
+    "URLs"
+  ],
+  "remoteResource": {
+    "url": "https://github.com/Phinsin666/my-scripting/tree/main/scripts/我的图标工具",
+    "autoUpdateInterval": 3600
+  },
+  "localizedNames": {
+    "en": "My Icon Tool",
+    "zh": "我的图标工具"
+  },
+  "localizedDescriptions": {
+    "en": "Search App Store or pick local images to crop, resize, save, export, or upload to GitHub.",
+    "zh": "搜索 App Store 或选择本地图片，支持裁切/缩放，一键保存到相册、导出 PNG 文件或上传到 GitHub。"
+  }
+}
