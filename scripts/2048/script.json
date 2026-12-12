@@ -1,0 +1,18 @@
+{
+  "name": "2048",
+  "runInApp": true,
+  "color": "rgba(237, 194, 46, 1)",
+  "icon": "square.grid.2x2.fill",
+  "description": "2048 小游戏：每局最多撤回 3 次，本地排行榜。",
+  "version": "1.0.0",
+  "author": {
+    "name": "Phinsin666",
+    "homepage": "https://github.com/Phinsin666/my-scripting"
+  },
+  "contributors": [],
+  "intentInputTypes": [],
+  "remoteResource": {
+    "url": "https://github.com/Phinsin666/my-scripting/tree/main/scripts/2048",
+    "autoUpdateInterval": 3600
+  }
+}

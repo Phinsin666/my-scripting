@@ -7,6 +7,7 @@ Personal [Scripting](https://scriptingapp.github.io/) scripts collection for iOS
 | 脚本 | 说明 | GitHub 目录链接（支持远程自动更新） | `.scripting` 打包链接 |
 | --- | --- | --- | --- |
 | **我的图标工具** | 搜索 App Store 或选择本地图片，支持圆形裁切/缩放，一键导出 PNG 到文件、保存到相册、拷贝、共享或上传到 GitHub | `https://github.com/Phinsin666/my-scripting/tree/main/scripts/我的图标工具` | `https://raw.githubusercontent.com/Phinsin666/my-scripting/main/dist/我的图标工具.scripting` |
+| **2048** | 2048 小游戏：每局最多撤回 3 次，本地排行榜 | `https://github.com/Phinsin666/my-scripting/tree/main/scripts/2048` | `https://raw.githubusercontent.com/Phinsin666/my-scripting/main/dist/2048.scripting` |
 
 ## 如何导入与订阅自动更新
 
