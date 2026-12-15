@@ -11,6 +11,7 @@ import {
 import { View as SettingView } from "./setting";
 import { View as StoreView } from "./store";
 import { View as LocalView } from "./local";
+import { HistorySearchView } from "./history";
 
 export function View() {
   const dismiss = Navigation.useDismiss();
@@ -47,6 +48,16 @@ function StackView() {
             <StoreView navigationTitle={"搜索"} navigationBarTitleDisplayMode={"inline"} />
           }>
           <Label title={"搜索"} systemImage={"magnifyingglass"} />
+        </NavigationLink>
+        <NavigationLink
+          key={"历史图标"}
+          destination={
+            <HistorySearchView
+              navigationTitle={"历史版本图标"}
+              navigationBarTitleDisplayMode={"inline"}
+            />
+          }>
+          <Label title={"历史版本图标（去牛皮癣）"} systemImage={"clock.arrow.circlepath"} />
         </NavigationLink>
         <NavigationLink
           key={"本地"}

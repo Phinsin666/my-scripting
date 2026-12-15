@@ -18,6 +18,7 @@ import {
 } from "scripting";
 import { github, sanitizeFilename } from "../util/github";
 import { resize } from "../util/resize";
+import { HistoryLookupSheet } from "./history";
 
 const ImgContext = createContext<Observable<UIImage | undefined>>();
 
@@ -79,7 +80,17 @@ async function exportToFiles(image: UIImage | undefined, filename?: string) {
   }
 }
 
-export function View({ img, url, filename }: { img: UIImage; url?: string; filename?: string }) {
+export function View({
+  img,
+  url,
+  filename,
+  allowHistoryLookup = true,
+}: {
+  img: UIImage;
+  url?: string;
+  filename?: string;
+  allowHistoryLookup?: boolean;
+}) {
   const dismiss = Navigation.useDismiss();
   return (
     <NavigationStack>
@@ -88,6 +99,7 @@ export function View({ img, url, filename }: { img: UIImage; url?: string; filen
           img={img}
           url={url}
           filename={filename}
+          allowHistoryLookup={allowHistoryLookup}
           navigationTitle={filename || "图标预览"}
           navigationBarTitleDisplayMode={"inline"}
           toolbar={{
@@ -103,7 +115,17 @@ export function View({ img, url, filename }: { img: UIImage; url?: string; filen
   );
 }
 
-function StackView({ img, url, filename }: { img: UIImage; url?: string; filename?: string }) {
+function StackView({
+  img,
+  url,
+  filename,
+  allowHistoryLookup,
+}: {
+  img: UIImage;
+  url?: string;
+  filename?: string;
+  allowHistoryLookup?: boolean;
+}) {
   return (
     <VStack>
       <SettingProvider>
@@ -114,7 +136,11 @@ function StackView({ img, url, filename }: { img: UIImage; url?: string; filenam
               <ClipSec />
               <ResizeSec />
             </Section>
-            <ActionSec url={url} filename={filename} />
+            <ActionSec
+              url={url}
+              filename={filename}
+              allowHistoryLookup={allowHistoryLookup}
+            />
           </List>
         </>
       </SettingProvider>
@@ -210,12 +236,40 @@ function PreviewSec({ img, url, filename }: { img: UIImage; url?: string; filena
   );
 }
 
-function ActionSec({ url, filename }: { url?: string; filename?: string }) {
+function ActionSec({
+  url,
+  filename,
+  allowHistoryLookup = true,
+}: {
+  url?: string;
+  filename?: string;
+  allowHistoryLookup?: boolean;
+}) {
   const image = useContext(ImgContext);
   const uploading = useObservable(false);
+  const showHistory = useObservable(false);
 
   return (
-    <Section title={"下载与分享"}>
+    <>
+      {allowHistoryLookup && filename ? (
+        <Section title={"旧版图标"}>
+          <Button
+            title={"查找历史版本图标（去牛皮癣）"}
+            systemImage={"clock.arrow.circlepath"}
+            action={() => showHistory.setValue(true)}
+            sheet={{
+              isPresented: showHistory,
+              content: (
+                <HistoryLookupSheet
+                  initialName={filename}
+                  presentationDetents={["large"]}
+                />
+              ),
+            }}
+          />
+        </Section>
+      ) : null}
+      <Section title={"下载与分享"}>
       <Button
         title={"导出 PNG 到文件"}
         systemImage={"arrow.down.circle"}
@@ -260,7 +314,8 @@ function ActionSec({ url, filename }: { url?: string; filename?: string }) {
           await handleGitHubUpload(image.value, filename, uploading);
         }}
       />
-    </Section>
+      </Section>
+    </>
   );
 }
 

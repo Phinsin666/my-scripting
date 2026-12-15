@@ -1,7 +1,7 @@
 {
   "name": "我的图标工具",
-  "description": "搜索 App Store 或选择本地图片，支持裁切/缩放，一键保存到相册、导出 PNG 文件、拷贝、共享或上传到 GitHub。",
-  "version": "1.0.0",
+  "description": "搜索 App Store、历史版本无牛皮癣图标或本地图片，支持裁切/缩放，一键保存到相册、导出 PNG 文件、拷贝、共享或上传到 GitHub。",
+  "version": "1.1.0",
   "color": "rgba(28, 140, 255, 1)",
   "icon": "arrow.down.app.dashed",
   "iconImage": null,
